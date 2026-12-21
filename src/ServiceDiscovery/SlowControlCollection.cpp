@@ -167,6 +167,10 @@ bool SlowControlCollection::Init(zmq::context_t* context, int sc_port, bool new_
     if(m_alerts_receive){
       
       args->sub = new zmq::socket_t(*(m_context), ZMQ_SUB);
+      args->sub->setsockopt(ZMQ_TCP_KEEPALIVE, 1);
+      args->sub->setsockopt(ZMQ_TCP_KEEPALIVE_IDLE, 5);
+      args->sub->setsockopt(ZMQ_TCP_KEEPALIVE_CNT, 12);
+      args->sub->setsockopt(ZMQ_TCP_KEEPALIVE_INTVL, 5);
       args->sub->setsockopt(ZMQ_SUBSCRIBE, "", 0);
       args->sub->setsockopt(ZMQ_LINGER, 0);
       std::stringstream tmp;
